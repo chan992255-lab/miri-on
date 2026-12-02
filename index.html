@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>미리온 — 부르기 전에 오는 안심 셔틀</title>
+<meta name="description" content="등하교·심야 AI 수요예측 셔틀 미리온의 시연 화면입니다. 세종 새롬동·다정동 생활권을 예시로 동작합니다." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#060A14" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1220'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2335F0C8' stroke-width='2.4' stroke-dasharray='34 16'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%2335F0C8'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="device">
+    <div class="app" id="app">
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30">
+              <circle cx="16" cy="16" r="11" fill="none" stroke="url(#brandGrad)" stroke-width="2.2" stroke-dasharray="46 23" stroke-linecap="round" />
+              <circle cx="16" cy="16" r="3" fill="#35F0C8" />
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#35F0C8" />
+                  <stop offset="1" stop-color="#4CC9F0" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>미리온 <em>MIRI-ON</em></strong>
+            <small>세종 새롬동·다정동 생활권</small>
+          </span>
+        </div>
+        <div class="live"><span class="live-dot"></span>운행 중</div>
+      </header>
+
+      <main class="content">
+
+        <!-- ============ 1. 셔틀 호출 ============ -->
+        <section class="panel is-active" id="panel-shuttle" role="tabpanel" aria-labelledby="tabbtn-shuttle">
+
+          <div class="mode-switch" role="tablist" aria-label="시간대 선택">
+            <button type="button" class="mode-btn" role="tab" data-mode="morning" aria-selected="false">
+              <span>등교</span><em>07:30</em>
+            </button>
+            <button type="button" class="mode-btn" role="tab" data-mode="school" aria-selected="false">
+              <span>하교</span><em>15:20</em>
+            </button>
+            <button type="button" class="mode-btn is-active" role="tab" data-mode="academy" aria-selected="true">
+              <span>학원 하원</span><em>21:40</em>
+            </button>
+          </div>
+
+          <article class="card map-card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">사전 배치 현황</p>
+                <h2>노선도 · 대기 셔틀 2대</h2>
+              </div>
+              <span class="badge badge-mint"><i class="badge-dot"></i>실시간</span>
+            </div>
+
+            <div class="map-wrap">
+              <svg id="routeMap" viewBox="0 0 360 240" role="img" aria-label="세종 새롬동·다정동 시연 노선도와 이동 중인 셔틀 2대">
+                <defs>
+                  <linearGradient id="shuttleGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#5CF5D2" />
+                    <stop offset="1" stop-color="#2BC6EA" />
+                  </linearGradient>
+                  <radialGradient id="haloGrad">
+                    <stop offset="0" stop-color="#35F0C8" stop-opacity=".45" />
+                    <stop offset="1" stop-color="#35F0C8" stop-opacity="0" />
+                  </radialGradient>
+                  <filter id="softGlow" x="-70%" y="-70%" width="240%" height="240%">
+                    <feGaussianBlur stdDeviation="2.6" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
+
+                <g class="blocks" aria-hidden="true">
+                  <rect x="18" y="26" width="58" height="34" rx="7" />
+                  <rect x="86" y="18" width="42" height="24" rx="6" />
+                  <rect x="146" y="30" width="66" height="26" rx="7" />
+                  <rect x="232" y="20" width="52" height="30" rx="7" />
+                  <rect x="298" y="34" width="44" height="22" rx="6" />
+                  <rect x="24" y="96" width="44" height="30" rx="7" />
+                  <rect x="96" y="88" width="52" height="26" rx="6" />
+                  <rect x="214" y="88" width="48" height="24" rx="6" />
+                  <rect x="286" y="96" width="56" height="30" rx="7" />
+                  <rect x="34" y="160" width="46" height="26" rx="6" />
+                  <rect x="120" y="168" width="54" height="24" rx="6" />
+                  <rect x="236" y="162" width="62" height="26" rx="6" />
+                  <ellipse cx="312" cy="196" rx="34" ry="20" class="lake" />
+                </g>
+
+                <path id="roadBase" d="M16 200 C 58 200, 66 152, 108 148 C 150 144, 158 198, 202 190 C 244 182, 250 116, 300 112 C 324 110, 336 118, 344 126"
+                      fill="none" stroke="#16233A" stroke-width="22" stroke-linecap="round" />
+                <path id="roadLine" d="M16 200 C 58 200, 66 152, 108 148 C 150 144, 158 198, 202 190 C 244 182, 250 116, 300 112 C 324 110, 336 118, 344 126"
+                      fill="none" stroke="#3E628F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 8" opacity=".65" />
+                <g id="stopLayer"></g>
+                <g id="shuttleLayer"></g>
+              </svg>
+            </div>
+
+            <p class="map-note" id="mapNote">
+              21:10부터 학원가 입구에 셔틀 2대가 미리 대기합니다.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">AI 수요예측 · 30분 뒤</p>
+                <h2 id="forecastTitle">학원 하원 수요 74명</h2>
+              </div>
+              <span class="badge badge-amber" id="forecastDelta">평일 대비 +38%</span>
+            </div>
+
+            <div class="chart" id="chart" role="img" aria-label="정류장별 30분 뒤 예상 호출 인원 막대 차트"></div>
+
+            <div class="chips" id="signalChips"></div>
+          </article>
+
+          <article class="card" id="callCard">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">목적지 선택</p>
+                <h2>어느 단지로 갈까요?</h2>
+              </div>
+            </div>
+
+            <div class="dest-grid" id="destGrid"></div>
+
+            <button type="button" class="cta" id="callBtn">안심 셔틀 호출</button>
+            <p class="cta-hint" id="ctaHint">같은 방향 학생을 묶어 5분 안에 출발합니다.</p>
+
+            <div class="call-result" id="callResult" hidden></div>
+          </article>
+
+          <p class="disclaimer">
+            시연용 프로토타입입니다. 표시된 수요·도착 시간은 예시 데이터로 계산한 시뮬레이션이며, 실제 운행 정보가 아닙니다.
+          </p>
+        </section>
+
+        <!-- ============ 2. 보호자 안심 ============ -->
+        <section class="panel" id="panel-guardian" role="tabpanel" aria-labelledby="tabbtn-guardian">
+
+          <article class="card child-card">
+            <div class="child-head">
+              <span class="avatar" id="childAvatar" aria-hidden="true">1</span>
+              <div class="child-title">
+                <p class="eyebrow">보호자 계정 연결</p>
+                <h2>학생 1 · 탑승 중</h2>
+              </div>
+              <span class="badge badge-mint" id="childBadge"><i class="badge-dot"></i>이동 중</span>
+            </div>
+
+            <div class="child-grid">
+              <div><span>차량</span><strong>미리온 07호</strong></div>
+              <div><span>탑승</span><strong id="childBoarded">21:04</strong></div>
+              <div><span>도착 예정</span><strong id="childEta">21:13</strong></div>
+              <div><span>하차 지점</span><strong>다정동 4단지</strong></div>
+            </div>
+
+            <div class="child-track">
+              <div class="track-labels"><span>학원가 입구</span><span>다정동 4단지</span></div>
+              <div class="track"><div class="track-fill" id="trackFill"></div><span class="track-bus" id="trackBus" aria-hidden="true"></span></div>
+              <p class="track-caption" id="trackCaption">4개 정류장 중 3번째 구간을 지나고 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">실시간 알림</p>
+                <h2>오늘의 탑승 기록</h2>
+              </div>
+              <span class="badge">자동 전송</span>
+            </div>
+            <ul class="timeline" id="timeline">
+              <li class="is-done">
+                <span class="tl-time">20:58</span>
+                <div class="tl-body"><strong>셔틀 배차 완료</strong><p>미리온 07호 · 도착 예정 21:04 · 같은 방향 4명</p></div>
+              </li>
+              <li class="is-done">
+                <span class="tl-time">21:04</span>
+                <div class="tl-body"><strong>탑승 확인</strong><p>태그 승차 인식 · 차량 위치 공유 시작</p></div>
+              </li>
+              <li class="is-current">
+                <span class="tl-time">21:06</span>
+                <div class="tl-body"><strong>이동 중</strong><p>다정동 4단지 방면 · 남은 정류장 1개</p></div>
+              </li>
+              <li>
+                <span class="tl-time">21:12</span>
+                <div class="tl-body"><strong>집 앞 30m 안심 하차</strong><p>하차 3분 전 알림이 먼저 도착합니다</p></div>
+              </li>
+              <li>
+                <span class="tl-time">21:13</span>
+                <div class="tl-body"><strong>하차 완료</strong><p>하차 확인이 보호자에게 전송됩니다</p></div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">안심 설정</p>
+                <h2>하차·알림 옵션</h2>
+              </div>
+            </div>
+
+            <ul class="switch-list">
+              <li>
+                <div><strong>집 앞 30m 안심 하차</strong><p>밤 21시 이후 자동 적용</p></div>
+                <button type="button" class="switch is-on" id="swDropoff" role="switch" aria-checked="true" aria-label="집 앞 30m 안심 하차"><span></span></button>
+              </li>
+              <li>
+                <div><strong>하차 3분 전 알림</strong><p>도착 전 미리 알려 드립니다</p></div>
+                <button type="button" class="switch is-on" id="swNotify" role="switch" aria-checked="true" aria-label="하차 3분 전 알림"><span></span></button>
+              </li>
+              <li>
+                <div><strong>보호자 2명 동시 알림</strong><p>보호자 계정 2개가 연결되어 있습니다</p></div>
+                <button type="button" class="switch is-on" id="swShare" role="switch" aria-checked="true" aria-label="보호자 2명 동시 알림"><span></span></button>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card" id="alertTestCard">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">이상 상황 시연</p>
+                <h2>미탑승·경로이탈 알림</h2>
+              </div>
+            </div>
+            <p class="hint">버튼을 누르면 관제센터와 보호자에게 동시에 알림이 발송되는 과정을 보여 줍니다.</p>
+
+            <div class="btn-row">
+              <button type="button" class="ghost-btn" id="testNoBoard">미탑승 감지</button>
+              <button type="button" class="ghost-btn" id="testDeviation">경로이탈 감지</button>
+            </div>
+
+            <div class="alert-card" id="alertCard" hidden aria-live="assertive">
+              <div class="alert-head">
+                <span class="alert-icon" aria-hidden="true">!</span>
+                <div>
+                  <strong id="alertTitle">미탑승 의심</strong>
+                  <p id="alertDesc">정류장 도착 후 3분이 지났습니다</p>
+                </div>
+              </div>
+              <ul class="alert-steps" id="alertSteps">
+                <li data-step="0"><span></span>보호자 알림 발송</li>
+                <li data-step="1"><span></span>관제센터 확인 대기</li>
+                <li data-step="2"><span></span>기사 연결·상황 확인</li>
+              </ul>
+              <button type="button" class="ghost-btn wide" id="alertClose">상황 종료</button>
+            </div>
+          </article>
+
+          <p class="disclaimer">시연용 프로토타입입니다. 알림 발송 과정은 화면 시뮬레이션입니다.</p>
+        </section>
+
+        <!-- ============ 3. 신호 연동 ============ -->
+        <section class="panel" id="panel-signal" role="tabpanel" aria-labelledby="tabbtn-signal">
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">관제 · 교차로 3번</p>
+                <h2>셔틀 우선신호</h2>
+              </div>
+              <span class="badge badge-amber" id="priorityBadge">접근 감지</span>
+            </div>
+
+            <div class="junction">
+              <svg id="junctionSvg" viewBox="0 0 340 200" role="img" aria-label="교차로에 접근하는 셔틀과 우선신호 상태">
+                <defs>
+                  <linearGradient id="jShuttleGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#5CF5D2" />
+                    <stop offset="1" stop-color="#2BC6EA" />
+                  </linearGradient>
+                  <radialGradient id="jHaloGrad">
+                    <stop offset="0" stop-color="#35F0C8" stop-opacity=".62" />
+                    <stop offset="0.55" stop-color="#35F0C8" stop-opacity=".22" />
+                    <stop offset="1" stop-color="#35F0C8" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <rect x="0" y="80" width="340" height="40" fill="#16233A" />
+                <rect x="150" y="0" width="40" height="200" fill="#16233A" />
+                <line x1="0" y1="100" x2="150" y2="100" stroke="#3E628F" stroke-width="1.6" stroke-dasharray="7 9" opacity=".7" />
+                <line x1="190" y1="100" x2="340" y2="100" stroke="#3E628F" stroke-width="1.6" stroke-dasharray="7 9" opacity=".7" />
+                <line x1="170" y1="0" x2="170" y2="78" stroke="#3E628F" stroke-width="1.6" stroke-dasharray="7 9" opacity=".7" />
+                <line x1="170" y1="122" x2="170" y2="200" stroke="#3E628F" stroke-width="1.6" stroke-dasharray="7 9" opacity=".7" />
+
+                <g class="zebra" aria-hidden="true">
+                  <rect x="152" y="58" width="4.6" height="14" rx="1.4" />
+                  <rect x="159.5" y="58" width="4.6" height="14" rx="1.4" />
+                  <rect x="167" y="58" width="4.6" height="14" rx="1.4" />
+                  <rect x="174.5" y="58" width="4.6" height="14" rx="1.4" />
+                  <rect x="182" y="58" width="4.6" height="14" rx="1.4" />
+                </g>
+
+                <g id="trafficLight" class="light" aria-hidden="true">
+                  <rect x="198" y="126" width="21" height="43" rx="6.5" fill="#0C1526" stroke="#22324D" />
+                  <circle class="lamp lamp-red" cx="208.5" cy="137" r="5" />
+                  <circle class="lamp lamp-amber" cx="208.5" cy="147.5" r="5" />
+                  <circle class="lamp lamp-green" cx="208.5" cy="158" r="5" />
+                </g>
+
+                <g id="junctionShuttle" class="junction-shuttle" transform="translate(26 100)">
+                  <circle r="22" fill="url(#jHaloGrad)" />
+                  <rect x="-15" y="-8" width="30" height="16" rx="5" fill="url(#jShuttleGrad)" />
+                  <rect x="-9" y="-4" width="8" height="8" rx="2" fill="#072A2A" opacity=".55" />
+                  <rect x="2" y="-4" width="8" height="8" rx="2" fill="#072A2A" opacity=".55" />
+                </g>
+
+                <g class="road-label" aria-hidden="true">
+                  <text x="300" y="160" text-anchor="middle">다정동</text>
+                  <text x="170" y="26" text-anchor="middle">학원가</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="signal-status" id="signalStatus">
+              <span class="ss-dot"></span>
+              <span class="ss-text">셔틀이 교차로 120m 앞에서 접근 중입니다.</span>
+              <span class="ss-count" id="signalCount"></span>
+            </div>
+
+            <button type="button" class="ghost-btn wide" id="priorityBtn">우선신호 요청 다시 보기</button>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">학교 앞 횡단보도</p>
+                <h2>보행신호 자동 연장</h2>
+              </div>
+              <span class="badge badge-cyan" id="pedBadge">대기 18명</span>
+            </div>
+
+            <div class="crossing" id="crossing" aria-label="횡단보도 앞 대기 인원 18명"></div>
+
+            <button type="button" class="ghost-btn wide" id="extendBtn">보행신호 연장 시뮬레이션</button>
+
+            <div class="extend-status" id="extendStatus" hidden>
+              <span class="extend-icon" aria-hidden="true">↑</span>
+              <div>
+                <strong>보행신호 +10초 자동 연장</strong>
+                <p>영상분석 대기 18명 · 기준 12명 초과 감지</p>
+              </div>
+              <span class="extend-count" id="extendCount">10</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">기대효과</p>
+                <h2>운영 목표 지표</h2>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <span>하교 대기</span>
+                <strong>20<em>분</em> → 5<em>분</em></strong>
+                <i>▽ 75%</i>
+              </div>
+              <div class="stat">
+                <span>학원 이동</span>
+                <strong>12<em>분</em> → 8<em>분</em></strong>
+                <i>▽ 33%</i>
+              </div>
+              <div class="stat">
+                <span>교차로 지체</span>
+                <strong>24.3<em>%</em> 감소</strong>
+                <i>AI 신호 실증 준용</i>
+              </div>
+            </div>
+
+            <p class="stat-foot">* 교차로 지체 감소율은 AI 기반 적응형 신호제어 현장실증(2025) 결과를 목표치로 준용했습니다.</p>
+          </article>
+
+          <p class="disclaimer">시연용 프로토타입입니다. 신호 연동은 실제 관제 시스템이 아닌 화면 시뮬레이션입니다.</p>
+        </section>
+
+      </main>
+
+      <nav class="tabbar" role="tablist" aria-label="주요 화면">
+        <button type="button" class="tab is-active" id="tabbtn-shuttle" role="tab" aria-selected="true" data-tab="shuttle" aria-controls="panel-shuttle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 17V9.5A2.5 2.5 0 0 1 8.5 7h7A2.5 2.5 0 0 1 18 9.5V17M6 12h12M9 20v-3M15 20v-3" /></svg>
+          <span>셔틀 호출</span>
+        </button>
+        <button type="button" class="tab" id="tabbtn-guardian" role="tab" aria-selected="false" data-tab="guardian" aria-controls="panel-guardian">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.8 12 20 12 20Z" /></svg>
+          <span>보호자 안심</span>
+        </button>
+        <button type="button" class="tab" id="tabbtn-signal" role="tab" aria-selected="false" data-tab="signal" aria-controls="panel-signal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 20V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11M9.5 10.5h5M9.5 14h5" /></svg>
+          <span>신호 연동</span>
+        </button>
+      </nav>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
